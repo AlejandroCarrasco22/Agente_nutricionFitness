@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - NutriBot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        .profile-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .profile-title h1 {
+            color: #4CAF50;
+            margin: 0;
+        }
+        
+        .profile-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-primary {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .recent-conversations {
+            margin-top: 2rem;
+        }
+        
+        .conversation-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .conversation-item {
+            background: #f8f9fa;
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .conversation-title {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .conversation-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-title">
+                <h1>👤 Perfil de {{ username }}</h1>
+            </div>
+            <div class="profile-actions">
+                <a href="{{ url_for('index') }}" class="btn btn-primary">Ir al Chat</a>
+                <form method="POST" action="{{ url_for('auth.logout') }}" style="display: inline;">
+                    <button type="submit" class="btn btn-secondary">Cerrar Sesión</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.conversations_count }}</div>
+                <div class="stat-label">Conversaciones</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.memories_count }}</div>
+                <div class="stat-label">Recuerdos</div>
+            </div>
+        </div>
+        
+        {% if stats.recent_conversations %}
+        <div class="recent-conversations">
+            <h3>Conversaciones Recientes</h3>
+            <ul class="conversation-list">
+                {% for conversation in stats.recent_conversations %}
+                <li class="conversation-item">
+                    <div class="conversation-title">{{ conversation.title }}</div>
+                    <div class="conversation-date">{{ conversation.updated_at }}</div>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

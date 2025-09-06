@@ -16,3 +16,4 @@ seaborn
 evaluate
 ragas
 pymupdf
+bcrypt==4.0.1
