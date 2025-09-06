@@ -199,7 +199,7 @@ class create_new_files:
         docs = loader.load()
         text_splitter = RecursiveCharacterTextSplitter(chunk_size=2000, chunk_overlap=500)
         splits = text_splitter.split_documents(docs)
-        for i in range(0, len(docs), 10):  # Procesa de 10 en 10
+        for i in range(0, len(splits), 10):  # Procesa de 10 en 10
             chunk = splits[i:i + 10]
             vectorstore = Chroma.from_documents(
                 documents=chunk,

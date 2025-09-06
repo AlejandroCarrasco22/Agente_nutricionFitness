@@ -15,7 +15,6 @@ from resolvers.end_to_end_resolver import EndToEndResolver
 from langchain.memory import ConversationBufferMemory
 import webbrowser
 import threading
-import os
 
 # Importar Flask app
 from app import app
@@ -65,7 +64,6 @@ if __name__ == '__main__':
     browser_thread = threading.Thread(target=open_browser)
     browser_thread.daemon = True
     browser_thread.start()
-    
     # Iniciar la aplicación Flask
     try:
         app.run(debug=False, host='0.0.0.0', port=5000)
@@ -74,14 +72,14 @@ if __name__ == '__main__':
     except Exception as e:
         print(f"\n❌ Error al iniciar el servidor: {str(e)}")
         print("💡 Asegúrate de que el puerto 5000 esté disponible.")
+    
+    #Código comentado de la interfaz de consola original
 
-    # Código comentado de la interfaz de consola original
     # while True:
     #     pregunta = input("\nHaz tu pregunta: ")
     #     if pregunta.lower() in ["salir", "exit", "quit"]:
     #         print("\n¡Hasta luego!")
-    #         break
-
+    #         brea
     #     try:
     #         respuesta = end_to_end_resolver.resolver(pregunta)
     #         print("\n--- Respuesta ---")

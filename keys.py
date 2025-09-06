@@ -1,10 +1,10 @@
 from langchain_openai import AzureChatOpenAI
 from langchain_openai import AzureOpenAIEmbeddings
 
-ENDPOINT = "***" # Azure OpenAI endpoint Sustituir por la URL de tu cuenta de Azure OpenAI
+ENDPOINT = "****" # Azure OpenAI endpoint Sustituir por la URL de tu cuenta de Azure OpenAI
 MODEL_NAME = "gpt-4o"
 DEPLOYMENT = "gpt-4o"
-SUBSCRIPTION_KEY = '***' # Sustituir por la clave de tu cuenta de Azure OpenAI
+SUBSCRIPTION_KEY = '****'  # Sustituir por la clave de tu cuenta de Azure OpenAI
 API_VERSION = "2024-12-01-preview"
 
 
